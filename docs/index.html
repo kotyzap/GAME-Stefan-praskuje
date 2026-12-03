@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Pavel Kotyza">
+<title>Štefan práškuje – arkádový let žlutým Čmelákem</title>
+<meta name="description" content="Zdarma v prohlížeči: leť nízko žlutým Čmelákem nad českým venkovem, popráškuj řepku, chmelnice, vinice i Vysočinu, ve dne i v noci, a zapiš se do světového žebříčku.">
+<meta property="og:title" content="Štefan práškuje · Stefan the Crop Duster">
+<meta property="og:description" content="Leť nízko žlutým Čmelákem nad českou vesnicí a zapiš se do světového žebříčku. Zdarma v prohlížeči.">
+<meta property="og:image" content="https://stefangame.4xs.dev/img/og.jpg?v=3">
+<meta property="og:url" content="https://stefangame.4xs.dev/">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #fbfaf6; --ink: #1b1f23; --dim: #5a6168; --card: #ffffff; --line: #e6e2d6; --yellow: #f2b705; --orange: #d4540b; --green: #1f8a4c; --red: #c8352b; --soft: #f4efe0; }
+[data-theme="dark"] { --paper: #14171a; --ink: #eceef0; --dim: #a2aab2; --card: #1d2125; --line: #30353a; --soft: #22262a; --orange: #f08a4b; --green: #3fbf75; --red: #ef6b61; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--orange); }
+h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; flex-wrap: wrap; }
+.brand { font: 800 19px "Bricolage Grotesque", sans-serif; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.brand svg { width: 30px; height: 30px; }
+.top nav { display: flex; gap: 16px; font-size: 15px; font-weight: 600; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--orange); }
+.tog { font: 600 13px Inter, sans-serif; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; min-height: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 18px Inter, sans-serif; text-decoration: none; padding: 14px 24px; border-radius: 12px; background: var(--orange); color: #fff; border: 0; min-height: 52px; }
+.btn:hover { filter: brightness(1.06); }
+.btn.alt { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.hero { padding: clamp(28px, 6vh, 64px) 0 clamp(36px, 7vh, 72px); }
+.hero .wrap { display: grid; gap: 28px 44px; align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 0.9fr 1.25fr; } }
+.hero h1 { font-size: clamp(48px, 7vw, 92px); }
+.hero h1 .hl { background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 90%, transparent 90%); }
+.hero p.lead { font-size: clamp(18px, 2vw, 22px); max-width: 34ch; margin: 14px 0 24px; color: var(--dim); }
+.hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .meta { margin-top: 14px; font-size: 14px; color: var(--dim); font-weight: 600; }
+.hero-media { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(20,23,26,.14); aspect-ratio: 16 / 9; background: #000; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.slides figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.4s ease; }
+.slides figure.on { opacity: 1; z-index: 1; }
+.slides figure.on img { animation: kb 7.5s ease-out forwards; }
+.slides figure:nth-child(even).on img { animation-name: kb2; }
+.slides figure.out img { transform: scale(1.12) translate(-1.5%, -1%); }
+.slides figure:nth-child(even).out img { transform: scale(1.12) translate(1.5%, 1%); }
+@keyframes kb { from { transform: scale(1.01); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@keyframes kb2 { from { transform: scale(1.01); } to { transform: scale(1.12) translate(1.5%, 1%); } }
+.slides figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 140px); font: 600 14px/1.3 Inter, sans-serif; color: #fff; background: rgba(0,0,0,.55); padding: 6px 12px; border-radius: 14px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.slides figure:not(.on) figcaption { opacity: 0; transition: opacity .3s; }
+.hero-show { min-width: 0; }
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+.thumbs button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: #000; aspect-ratio: 16 / 9; opacity: .6; transition: opacity .2s, border-color .2s; }
+.thumbs button:hover, .thumbs button.on { opacity: 1; }
+.thumbs button.on { border-color: var(--yellow); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs button::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--yellow); }
+.thumbs button.on::after { animation: tprog 6s linear forwards; }
+@keyframes tprog { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .slides figure { transition: none; } .slides figure.on img { animation: none; } .thumbs button.on::after { animation: none; width: 100%; } }
+.hero-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s; }
+.hero-media.yt iframe { opacity: 1; }
+.hero-media .snd { position: absolute; right: 12px; bottom: 12px; display: none; font: 600 14px Inter, sans-serif; border: 0; border-radius: 999px; padding: 8px 14px; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+.hero-media.yt .snd { display: block; }
+section { padding: 72px 0; }
+section.alt { background: var(--soft); border-block: 1px solid var(--line); }
+.kicker { font: 700 13px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin: 0 0 10px; }
+h2 { font-size: clamp(32px, 4.4vw, 48px); margin-bottom: 18px; }
+.two { display: grid; gap: 36px; align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .two { grid-template-columns: 1fr 1.15fr; } .two.flip > :first-child { order: 2; } }
+.shot { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(20,23,26,.12); }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 26px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.card h3 { font-size: 22px; margin-bottom: 8px; }
+.card p { margin: 0; color: var(--dim); }
+.card .ic { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 12px; background: var(--yellow); color: #1b1f23; }
+.card .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+table.keys { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 16px; }
+table.keys th, table.keys td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.keys th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); background: var(--soft); }
+table.keys tr:last-child td { border-bottom: 0; }
+kbd { font: 600 13px ui-monospace, Menlo, monospace; background: var(--soft); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
+.score { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.score li { display: flex; justify-content: space-between; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.score b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score .neg b { color: var(--red); }
+.board { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+.board ol { list-style: none; margin: 0; padding: 0; }
+.board li { display: grid; grid-template-columns: 2.6em 4em 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+.board li:nth-child(odd) { background: var(--soft); }
+.board li .r { color: var(--dim); font-weight: 700; }
+.board li .n { font: 800 18px ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+.board li .s { font-weight: 800; text-align: right; }
+.board li .st { color: #b88700; letter-spacing: 1px; }
+.board .empty { padding: 18px; color: var(--dim); }
+.board .tot { padding: 8px 12px 4px; color: var(--dim); font-size: 14px; }
+.missions { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 26px; }
+.mis { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.mis img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.mis .tod { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.mis .tod img { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.mis .tod img.on { opacity: 1; }
+.mis .tod i { position: absolute; left: 10px; bottom: 10px; font: 600 12px/1 Inter, sans-serif; font-style: normal; color: #fff; background: rgba(0,0,0,.55); padding: 5px 10px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .mis .tod img { transition: none; } }
+.mis div { padding: 14px 16px 16px; }
+.mis b { display: block; font: 800 20px/1.2 "Bricolage Grotesque", Inter, sans-serif; margin-bottom: 6px; }
+.mis span { color: var(--dim); font-size: 15px; }
+.h3 { font-size: 26px; margin-bottom: 12px; }
+.menu-shot { max-width: 440px; justify-self: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tabs button { font: 600 14px Inter, sans-serif; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.tabs button.on { background: var(--orange); border-color: transparent; color: #fff; }
+.soon { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 22px; }
+.soon div { border: 1px dashed var(--line); border-radius: 14px; padding: 16px 18px; background: var(--card); }
+.soon b { display: block; margin-bottom: 4px; }
+.soon span { color: var(--dim); font-size: 15px; }
+footer { padding: 40px 0 56px; color: var(--dim); font-size: 15px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; }
+footer .sp { margin-right: auto; }
+.center { text-align: center; }
+.big-cta { margin-top: 26px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .top nav { display: none; }
+  section { padding: 54px 0; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" xmlns:c2pa="http://c2pa.org/manifest"><circle cx="16" cy="16" r="15" fill="#f2b705"/><g fill="#1b1f23"><path d="M3.6 12.2L14.6 11.1h2.8l11 1.1q.8 1.4 0 2.8l-11 .3h-2.8l-11-.3q-.8-1.4 0-2.8z"/><path d="M14.6 7.5h2.8l.2 4.5-.4 6-1 7h-1.4l-1-7-.4-6z"/><path d="M11.4 22.1l4.6-.6 4.6.6v1.4l-4.6.4-4.6-.4z"/></g><path d="M6.3 17.6h19.4M13.2 6.6h5.6" stroke="#1b1f23" stroke-width=".9" stroke-linecap="round"/><ellipse cx="16" cy="12.6" rx=".75" ry="1.5" fill="#f2b705" opacity=".55"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowZGI5YWJjNS01OWQyLTRhN2YtYjQzZC04YjBkNWJhZWZmZmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDCDu3o6HuJo71p66Rl5bkEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NmViNTA0Zi1lNjZjLTQyZWUtODVmMi00ZDg3YjYyYjg3ZTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoruMNTALgglGNGSfVtQci7QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAW4e+8uyLcBTLkexVxblRM8YZE/GOYhSaxxCPeNlDh2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOlk+LlfGeXJqNAx4s8fn4UAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILDfQlIoMEQHLIsIeGEtNoTG/12XoFEi+LoIz0irjXbIZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQI0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBkYjlhYmM1LTU5ZDItNGE3Zi1iNDNkLThiMGQ1YmFlZmZmZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUzN2YzMjJlLWQwNjItNGJhMC04YjdiLTFhNmU2YjQyNTY0OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCABbh77y7ItwFMuR7FXFuVEzxhkT8Y5iFJrHEI942UOHaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggj3Vj+h3oF32suv7EnbZyCXK1l0keANg6SKyKw4tTHVeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkbyXlhxb4L0Fa9TFJr2SB+OCjvYh9DMTGNSn1XMyy5d0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDRyH5PG5gfrJXL2MA9VGl5dwe8S0dRu9cxQM0vacDhvMQWEwcuvDUwUsCWHpNQ4foHdhNaIcAxtV2k8j2S2KSQ=</c2pa:manifest></metadata></svg><span data-t="brand">Štefan práškuje</span></a>
+  <nav><a href="#hra" data-t="nav1">O hře</a><a href="#video" data-t="navV">Video</a><a href="#mise" data-t="navM">Mise</a><a href="#ovladani" data-t="nav2">Ovládání</a><a href="#zebricek" data-t="nav3">Žebříček</a></nav>
+  <button class="tog" id="lang" aria-label="Language">EN</button>
+  <button class="tog" id="theme" aria-label="Světlý nebo tmavý motiv">Tmavý</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1><span data-t="t1a">Štefan</span><br><span class="hl" data-t="t1b">práškuje</span></h1>
+    <p class="lead" data-t="lead">Arkádový let žlutým Čmelákem nízko nad českými poli. Čtyři mise od řepky po Vysočinu, ve dne i v noci. Nezalij biofarmu a dostaň se do světového žebříčku.</p>
+    <div class="cta"><a class="btn" href="https://stefan.4xs.dev" data-t="play">Hrát zdarma</a><a class="btn alt" href="#zebricek" data-t="seeBoard">Žebříček</a></div>
+    <div class="meta" data-t="meta">V prohlížeči, bez instalace · počítač, tablet i telefon</div>
+  </div>
+  <!-- in-game shots of every mission and time of day, cross-fading with a slow zoom -->
+  <div class="hero-show">
+  <div class="hero-media slides" id="slides">
+    <figure class="on"><img src="img/hero-repka-den.jpg" srcset="img/hero-repka-den-960.jpg 960w, img/hero-repka-den.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák nad kvetoucí řepkou za dne" data-ta="sa0" width="1600" height="900" fetchpriority="high"><figcaption data-t="sc0">Mise 1 · Řepka a pšenice · den</figcaption></figure>
+    <figure><img src="img/hero-chmel-rano.jpg" srcset="img/hero-chmel-rano-960.jpg 960w, img/hero-chmel-rano.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák nad chmelnicí při svítání" data-ta="sa1" width="1600" height="900" decoding="async"><figcaption data-t="sc1">Mise 2 · Chmelnice · svítání</figcaption></figure>
+    <figure><img src="img/hero-vinice-vecer.jpg" srcset="img/hero-vinice-vecer-960.jpg 960w, img/hero-vinice-vecer.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák nad vinicí ve svahu při západu slunce" data-ta="sa2" width="1600" height="900" decoding="async"><figcaption data-t="sc2">Mise 3 · Vinice na svazích · západ slunce</figcaption></figure>
+    <figure><img src="img/hero-vysocina-den.jpg" srcset="img/hero-vysocina-den-960.jpg 960w, img/hero-vysocina-den.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák nad bramborami mezi kopci Vysočiny" data-ta="sa3" width="1600" height="900" decoding="async"><figcaption data-t="sc3">Mise 4 · Vysočina · den</figcaption></figure>
+    <figure><img src="img/hero-repka-noc.jpg" srcset="img/hero-repka-noc-960.jpg 960w, img/hero-repka-noc.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák v noci nad řepkou" data-ta="sa4" width="1600" height="900" decoding="async"><figcaption data-t="sc4">Mise 1 · v noci s přistávacím světlem</figcaption></figure>
+    <figure><img src="img/hero-vysocina-vecer.jpg" srcset="img/hero-vysocina-vecer-960.jpg 960w, img/hero-vysocina-vecer.jpg 1600w" sizes="(min-width: 900px) 640px, 100vw" alt="Čmelák nad řepkou na Vysočině při západu slunce" data-ta="sa5" width="1600" height="900" decoding="async"><figcaption data-t="sc5">Mise 4 · Vysočina · západ slunce</figcaption></figure>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  </div>
+</div></div>
+
+<section id="video" class="alt"><div class="wrap two">
+  <div>
+    <p class="kicker" data-t="kv">Video</p>
+    <h2 data-t="hv">Podívej se na Misi 1</h2>
+    <p data-t="pv">Řepka, pšenice a dvě bio pole hned vedle: takhle vypadá první mise naostro, od startu po přistání.</p>
+  </div>
+  <!-- YouTube video over the image: put the 11-character video id in data-yt; it loads when scrolled into view, the image stays if it can't load -->
+  <div class="hero-media" id="heroMedia" data-yt="Oif-6eYhY1I">
+    <img src="img/hero.jpg?v=2" alt="Žlutý Čmelák stříká řepkové pole těsně nad zemí" data-ta="heroAlt" width="1600" height="900" loading="lazy">
+  </div>
+</div></section>
+
+<section id="hra"><div class="wrap two">
+  <div>
+    <p class="kicker" data-t="k1">O hře</p>
+    <h2 data-t="h1">Zakázka pro JZD</h2>
+    <p data-t="p1a">Štefan je slovenský pilot s žlutým Čmelákem a dnes má práci: popráškovat řepku a pšenici u jedné české vesnice. Hned vedle každého z nich je ale bio pole a jeho majitel nemá smysl pro humor.</p>
+    <p data-t="p1b">Leť těsně nad zemí, drž postřik a projížděj pole pás po pásu. Startuješ z travnatého letiště a tam se i vracíš: přistaneš, zastavíš a dotankuješ palivo i postřik. Vyhni se kostelní věži a silům v JZD a po práci přistaň s co nejvyšším skóre. Štefan a dispečink ti do toho mluví vysílačkou.</p>
+    <p data-t="p1c">Na výběr jsou čtyři mise: řepka a pšenice, chmelnice na sedmimetrových drátech, vinice ve svahu a kopcovitá Vysočina. Létat můžeš za svítání, ve dne, při západu slunce i v noci, nebo podle tvých hodin. A ve vzduchu nejsi sám: uvidíš až tři další piloty, kteří zrovna letí, nebo záznamy nejlepších letů.</p>
+  </div>
+  <img class="shot" src="img/village.jpg?v=2" alt="Čmelák nad vesnicí s kostelem a ovocnými zahradami" data-ta="villageAlt" width="1280" height="720" >
+</div></section>
+
+<section id="mise" class="alt"><div class="wrap">
+  <p class="kicker" data-t="km">Mise</p>
+  <h2 data-t="hm">Čtyři mise, čtyři denní doby</h2>
+  <div class="missions">
+    <div class="mis"><p class="tod"><img src="img/mis-repka-rano.jpg" class="on" alt="Kvetoucí řepka" data-ta="ma0" width="960" height="540" loading="lazy"><img src="img/mis-repka-den.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-repka-vecer.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-repka-noc.jpg" alt="" width="960" height="540" loading="lazy"><i data-t="tod0">Svítání</i></p><div><b data-t="mh0">1 · Řepka a pšenice</b><span data-t="mp0">Rovina u vesnice, dvě pole a hned vedle dvě bio. Tady se naučíš létat nízko a pás po pásu.</span></div></div>
+    <div class="mis"><p class="tod"><img src="img/mis-chmel-rano.jpg" class="on" alt="Chmelnice" data-ta="ma1" width="960" height="540" loading="lazy"><img src="img/mis-chmel-den.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-chmel-vecer.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-chmel-noc.jpg" alt="" width="960" height="540" loading="lazy"><i data-t="tod0">Svítání</i></p><div><b data-t="mh1">2 · Chmelnice</b><span data-t="mp1">Chmel na 7,5 m vysokých konstrukcích s dráty. Stříkej nejvýš 16 m nad chmelem – o kus níž a Čmelák zůstane viset v drátech.</span></div></div>
+    <div class="mis"><p class="tod"><img src="img/mis-vinice-rano.jpg" class="on" alt="Vinice ve svahu" data-ta="ma2" width="960" height="540" loading="lazy"><img src="img/mis-vinice-den.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-vinice-vecer.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-vinice-noc.jpg" alt="" width="960" height="540" loading="lazy"><i data-t="tod0">Svítání</i></p><div><b data-t="mh2">3 · Vinice na svazích</b><span data-t="mp2">Vinice ve svahu: do kopce přitáhni a přidej plyn, z kopce potlač. Bio vinice máš hned nad sebou i pod sebou.</span></div></div>
+    <div class="mis"><p class="tod"><img src="img/mis-vysocina-rano.jpg" class="on" alt="Brambory mezi kopci Vysočiny" data-ta="ma3" width="960" height="540" loading="lazy"><img src="img/mis-vysocina-den.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-vysocina-vecer.jpg" alt="" width="960" height="540" loading="lazy"><img src="img/mis-vysocina-noc.jpg" alt="" width="960" height="540" loading="lazy"><i data-t="tod0">Svítání</i></p><div><b data-t="mh3">4 · Vysočina</b><span data-t="mp3">Kopce, lesy a brambory. Pole jsou rozházená mezi kopci a nad lesem musíš držet výšku.</span></div></div>
+  </div>
+  <div class="two" style="margin-top:44px">
+    <div>
+      <h3 class="h3" data-t="ht">Svítání, den, západ slunce, nebo noc</h3>
+      <p data-t="pt1">Misi i denní dobu si vybereš v menu. Volba „Podle hodin“ spočítá, kde je zrovna slunce – takže večer letíš za soumraku a v noci s přistávacím světlem, zatímco ve vesnici svítí okna a lampy a dráhu lemují světla.</p>
+      <p data-t="pt2">Hra je česky i anglicky: vybere se sama podle prohlížeče a přepneš ji vlajkou v rohu. Hlasy zůstávají česko-slovenské, v angličtině s titulky.</p>
+    </div>
+    <img class="shot menu-shot" src="img/menu.jpg" data-en="img/menu-en.jpg" alt="Menu hry s výběrem mise a denní doby" data-ta="menuAlt" width="700" height="745" loading="lazy">
+  </div>
+</div></section>
+
+<section id="piloti"><div class="wrap two flip">
+  <div>
+    <p class="kicker" data-t="kp">Ostatní piloti</p>
+    <h2 data-t="hp">Ve vzduchu nejsi sám</h2>
+    <p data-t="pp1">Na začátku si zvolíš volací znak – tři písmena. Uvidí je ostatní piloti nad tvým letadlem a zapíšeš se jimi do žebříčku. Žádná registrace, žádný e-mail.</p>
+    <p data-t="pp2">Až tři další Čmeláci letí s tebou: oranžově ti, kdo zrovna hrají stejnou misi, šedě a průhledně záznamy nejlepších letů ze žebříčku. Každý stříká svá vlastní pole, takže ti nikdo nic nesebere – ale je hned vidět, jak to dělají nejlepší.</p>
+  </div>
+  <img class="shot" src="img/pilots.jpg" data-en="img/pilots-en.jpg" alt="Tři Čmeláci nad řepkou: hráč, živý pilot OLA a záznam nejlepšího letu" data-ta="pilotsAlt" width="1280" height="720" loading="lazy">
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <p class="kicker" data-t="k2">Jak se hraje</p>
+  <h2 data-t="h2">Tři věci, které rozhodují</h2>
+  <div class="cards">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6 13l3-3 3 3 3-3 3 3"/></svg></div><h3 data-t="c1h">Leť nízko</h3><p data-t="c1p">Postřik účinkuje jen do 16 metrů nad zemí. Výška zezelená, když jsi dost nízko.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14h16"/></svg></div><h3 data-t="c2h">Pokryj celé pole</h3><p data-t="c2p">Jedno pole jsou zhruba čtyři přelety. Kompas ukazuje zelená pole (stříkat), červená (nestříkat) a modře letiště.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3 data-t="c3h">Nedělej průšvih</h3><p data-t="c3p">Bio pole a havárie stojí body a dojde-li palivo, končíš nouzovým přistáním v poli. A předseda JZD si každou stížnost zapíše.</p></div>
+  </div>
+</div></section>
+
+<section id="ovladani"><div class="wrap two flip">
+  <div>
+    <p class="kicker" data-t="k3">Ovládání</p>
+    <h2 data-t="h3">Jako tankovky na mobilu</h2>
+    <table class="keys">
+      <tr><th></th><th data-t="thPc">Počítač</th><th data-t="thPhone">Telefon a tablet</th></tr>
+      <tr><td data-t="rTurn">Zatáčka</td><td><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></td><td data-t="rTurnT">Levý palec, knipl do stran</td></tr>
+      <tr><td data-t="rPitch">Stoupat / klesat</td><td><kbd>↓</kbd> <kbd>↑</kbd> / <kbd>S</kbd> <kbd>W</kbd></td><td data-t="rPitchT">Knipl dolů / nahoru</td></tr>
+      <tr><td data-t="rSpray">Postřik</td><td><kbd data-t="kSpace">Mezerník</kbd></td><td data-t="rSprayT">Držet modré tlačítko</td></tr>
+      <tr><td data-t="rThr">Plyn</td><td><kbd>Q</kbd> <kbd>E</kbd></td><td data-t="rThrT">Posuvník vpravo</td></tr>
+      <tr><td data-t="rCam">Kamera</td><td><kbd>C</kbd></td><td data-t="rCamT">Ikona kamery</td></tr>
+      <tr><td data-t="rMute">Zvuk</td><td><kbd>M</kbd></td><td data-t="rMuteT">Ikona reproduktoru</td></tr>
+    </table>
+    <p data-t="p3">Na telefonu jsou přístroje v úzkém pruhu, na tabletu a počítači klasické budíky. Výškovku lze v menu obrátit.</p>
+  </div>
+  <div style="display:grid;gap:14px">
+    <img class="shot" src="img/play-desktop.jpg?v=3" data-en="img/play-desktop-en.jpg" alt="Hra na počítači: postřik vinice ve svahu, budíky a kompas" data-ta="pcAlt" width="1280" height="720" loading="lazy">
+    <img class="shot" src="img/play-phone.jpg?v=3" data-en="img/play-phone-en.jpg" alt="Hra na telefonu nad chmelnicí s kniplem a tlačítkem postřiku" data-ta="phoneAlt" width="1704" height="786" loading="lazy">
+  </div>
+</div></section>
+
+<section id="zebricek" class="alt"><div class="wrap two">
+  <div>
+    <p class="kicker" data-t="k4">Body a žebříček</p>
+    <h2 data-t="h4">Tři písmena na věčnou slávu</h2>
+    <p data-t="p4">Po přistání se zapíšeš svým volacím znakem a hned uvidíš své místo ve světovém žebříčku. Každá mise má svůj vlastní. Body se počítají takto:</p>
+    <ul class="score">
+      <li><span data-t="s1">Postříkaná cílová pole</span><b data-t="s1v">až 2 000</b></li>
+      <li><span data-t="s2">Rychlost, když jsou obě pole aspoň z 90 %</span><b data-t="s2v">2 za každou sekundu pod 10 min</b></li>
+      <li><span data-t="s3">Nespotřebovaný postřik (z jedné nádrže)</span><b data-t="s3v">1 za litr</b></li>
+      <li class="neg"><span data-t="s4">Postříkaná bio pole</span><b data-t="s4v">−30 za každé %</b></li>
+      <li class="neg"><span data-t="s5">Havárie</span><b>−250</b></li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="font-size:24px;margin-bottom:10px" data-t="topT">Top 10 pilotů</h3>
+    <div class="tabs" id="tabs"></div>
+    <div class="board" id="board"><p class="empty" data-t="loading">Načítám…</p></div>
+    <div class="big-cta" style="justify-content:flex-start"><a class="btn" href="https://stefan.4xs.dev" data-t="beat">Překonej je</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker" data-t="k5">Co chystáme</p>
+  <h2 data-t="h5">Štefan teprve vzlétá</h2>
+  <div class="soon">
+    <div><b data-t="n2">Dráty a čápi</b><span data-t="n2p">Elektrické vedení, hnízda a nečekané překážky.</span></div>
+    <div><b data-t="n5">Souboj</b><span data-t="n5p">Dva piloti, stejná pole: kdo postříká víc, vyhrává. Pozvánka odkazem.</span></div>
+    <div><b data-t="n4">Víc rádia</b><span data-t="n4p">Štefan, dispečink a předseda JZD mají co říct.</span></div>
+  </div>
+  <div class="big-cta"><a class="btn" href="https://stefan.4xs.dev" data-t="play2">Hrát hned</a><a class="btn alt" href="https://ko-fi.com/pavelk" target="_blank" rel="noopener" data-t="kofiBtn">☕ Podpoř na Ko-fi</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="sp">© 2026 Pavel Kotyza · <a href="https://4xs.dev">4xs.dev</a></span>
+  <a href="https://ko-fi.com/pavelk" data-t="kofi">Podpoř na Ko-fi</a>
+  <span data-t="privacy">Bez reklam. Statistiky jsou anonymní, IP adresy neukládáme.</span>
+</div></footer>
+
+<script>
+"use strict";
+const EN = {
+  nav1: 'About', nav2: 'Controls', nav3: 'Leaderboard', navV: 'Video', navM: 'Missions',
+  mh0: '1 · Rapeseed and wheat', mp0: 'Flat fields by the village, two targets and two organic neighbours. The place to learn low, strip-by-strip flying.', ma0: 'Blooming rapeseed',
+  mh1: '2 · Hop gardens', mp1: 'Hops on 7.5 m frames with wires. Spray from up to 16 m above the hops – a little lower and the Čmelák ends up in the wires.', ma1: 'Hop gardens',
+  mh2: '3 · Hillside vineyards', mp2: 'Vineyards on a slope: pull back and add throttle uphill, push forward downhill. The organic vines are right above and below you.', ma2: 'Hillside vineyard',
+  mh3: '4 · Vysočina hills', mp3: 'Hills, forests and potatoes. The fields are scattered between the hills, and over the forest you have to keep your height.', ma3: 'Potatoes between the Vysočina hills',
+  tod0: 'Sunrise', tod1: 'Day', tod2: 'Sunset', tod3: 'Night',
+  km: 'Missions', hm: 'Four missions, four times of day', ht: 'Sunrise, day, sunset or night',
+  pt1: 'You pick the mission and the time of day in the menu. “My clock” works out where the sun is right now – so in the evening you fly at dusk, and at night with the landing light on while the village windows, street lamps and runway lights glow.',
+  pt2: 'The game is in Czech and English: it picks one from your browser and the flag in the corner switches it. The voices stay Czech and Slovak, with subtitles in English.',
+  menuAlt: 'The game menu with the mission and time-of-day choice',
+  kp: 'Other pilots', hp: 'You are not alone up there',
+  pp1: 'First you pick a callsign – three letters. Other pilots see it above your aircraft and it goes on the leaderboard. No sign-up, no e-mail.',
+  pp2: 'Up to three more Čmeláks fly with you: in orange the players flying the same mission right now, in see-through grey replays of the best runs on the leaderboard. Everybody sprays their own fields, so nobody takes anything from you – but you see straight away how the best do it.',
+  pilotsAlt: 'Three Čmeláks over rapeseed: the player, the live pilot OLA and a replay of the best run',
+  kofiBtn: '☕ Support on Ko-fi',
+  sc0: 'Level 1 · Rapeseed and wheat · day', sa0: 'The crop duster over blooming rapeseed by day',
+  sc1: 'Level 2 · Hop gardens · sunrise', sa1: 'The crop duster over a hop garden at sunrise',
+  sc2: 'Level 3 · Hillside vineyards · sunset', sa2: 'The crop duster over a hillside vineyard at sunset',
+  sc3: 'Level 4 · Vysočina hills · day', sa3: 'The crop duster over potatoes in the Vysočina hills',
+  sc4: 'Level 1 · at night with the landing light', sa4: 'The crop duster over rapeseed at night',
+  sc5: 'Level 4 · Vysočina · sunset', sa5: 'The crop duster over rapeseed in Vysočina at sunset',
+  kv: 'Video', hv: 'See Level 1', pv: 'Rapeseed, wheat and two organic fields right next to them: this is the first mission for real, from take-off to landing.',
+  lead: 'An arcade flight in a yellow crop duster, low over Czech fields. Four missions from rapeseed to the Vysočina hills, by day and by night. Spare the organic farm and climb the world leaderboard.',
+  play: 'Play free', seeBoard: 'Leaderboard', meta: 'In your browser, nothing to install · computer, tablet and phone',
+  heroAlt: 'Yellow crop duster spraying a rapeseed field just above the ground',
+  k1: 'About', h1: 'A job for the collective farm',
+  p1a: 'Štefan is a Slovak pilot with a yellow Z-37 Čmelák, and today he has work: spray the rapeseed and the wheat outside a Czech village. Right next to each of them is an organic field, and its owner has no sense of humour.',
+  p1b: 'Fly just above the ground, hold the spray and work the fields strip by strip. You take off from a grass strip and come back to it: land, stop, and refill both fuel and spray. Stay clear of the church tower and the farm silos, and land with the best score you can when the work is done. Štefan and dispatch talk to you over the radio.',
+  p1c: 'Pick one of four missions: rapeseed and wheat, hop gardens on seven-metre wires, hillside vineyards and the rolling Vysočina hills. Fly at sunrise, by day, at sunset or at night, or let your clock decide. And you are not alone up there: you will see up to three other pilots flying right now, or replays of the best runs.',
+  villageAlt: 'The crop duster over a village with a church and gardens',
+  k2: 'How to play', h2: 'Three things that matter',
+  c1h: 'Fly low', c1p: 'The spray only works up to 16 metres above the ground. Your height turns green when you are low enough.',
+  c2h: 'Cover the whole field', c2p: 'One field takes about four passes. The compass shows the green (spray) and red (do not spray) fields, and the airstrip in blue.',
+  c3h: 'Stay out of trouble', c3p: 'The organic fields and crashes cost points, and running out of fuel means an emergency landing in a field. And the farm chairman writes down every complaint.',
+  k3: 'Controls', h3: 'Like mobile tank games', thPc: 'Computer', thPhone: 'Phone and tablet',
+  rTurn: 'Turn', rTurnT: 'Left thumb, stick sideways', rPitch: 'Climb / descend', rPitchT: 'Stick down / up',
+  rSpray: 'Spray', rSprayT: 'Hold the blue button', rThr: 'Throttle', rThrT: 'Slider on the right', rCam: 'Camera', rCamT: 'Camera icon', rMute: 'Sound', rMuteT: 'Speaker icon',
+  p3: 'Phones show the instruments as a slim strip, tablets and computers get classic round dials. Pitch can be inverted in the menu.',
+  pcAlt: 'The game on a computer: spraying a hillside vineyard, dials and compass', phoneAlt: 'The game on a phone over a hop garden, with stick and spray button',
+  k4: 'Score and leaderboard', h4: 'Three letters of eternal glory',
+  p4: 'After landing you sign with your callsign and see your place on the world leaderboard straight away. Every mission has its own. Points are counted like this:',
+  s1: 'Target fields sprayed', s1v: 'up to 2,000', s2: 'Speed, once both fields are at least 90 % done', s2v: '2 per second under 10 min',
+  s3: 'Spray not used (out of one tankful)', s3v: '1 per litre', s4: 'Organic fields sprayed', s4v: '−30 per %', s5: 'Crash',
+  topT: 'Top 10 pilots', loading: 'Loading…', beat: 'Beat them',
+  brand: 'Stefan the Crop Duster', t1a: 'Stefan the', t1b: 'Crop Duster', docTitle: 'Stefan the Crop Duster – an arcade flight in a yellow Čmelák',
+  k5: 'Coming next', h5: 'Štefan is only taking off',
+  n2: 'Wires and storks', n2p: 'Power lines, nests and other surprises.',
+  n5: 'Duel', n5p: 'Two pilots, the same fields: whoever sprays more wins. Invite by link.', n4: 'More radio', n4p: 'Štefan, dispatch and the farm chairman have plenty to say.',
+  kSpace: 'Space', play2: 'Play now', kofi: 'Support on Ko-fi', privacy: 'No ads. Stats are anonymous, no IP addresses are stored.',
+  empty: 'Nobody yet. Be the first!', offline: 'The leaderboard is not available right now.', total: 'saved flights',
+};
+const CS = { docTitle: document.title };
+document.querySelectorAll('[data-t]').forEach((el) => { CS[el.dataset.t] = el.textContent; });
+document.querySelectorAll('[data-ta]').forEach((el) => { CS[el.dataset.ta] = el.alt; });
+Object.assign(CS, { tod0: 'Svítání', tod1: 'Den', tod2: 'Západ slunce', tod3: 'Noc', empty: 'Zatím nikdo. Buď první!', offline: 'Žebříček je teď nedostupný.', total: 'zapsaných letů', loading: 'Načítám…' });
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+let LANG = store.get('stefansite.lang') || (/^(cs|sk)\b/i.test(navigator.language || 'cs') ? 'cs' : 'en');
+const t = (k) => (LANG === 'en' ? EN : CS)[k] ?? CS[k];
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = t('docTitle');
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-ta]').forEach((el) => { el.alt = t(el.dataset.ta); });
+  document.querySelectorAll('img[data-en]').forEach((el) => { el.dataset.cs ??= el.getAttribute('src'); el.src = LANG === 'en' ? el.dataset.en : el.dataset.cs; }); // screenshots with game text
+  document.getElementById('lang').textContent = LANG === 'cs' ? 'EN' : 'CS';
+  document.querySelectorAll('a[href^="https://stefan.4xs.dev"]').forEach((a) => { a.href = 'https://stefan.4xs.dev/?lang=' + LANG; }); // the game is on another subdomain: pass the language along
+  applyTheme(document.documentElement.dataset.theme);
+  renderBoard(); renderTabs();
+}
+function applyTheme(m) {
+  document.documentElement.dataset.theme = m; store.set('stefansite.theme', m);
+  document.getElementById('theme').textContent = LANG === 'cs' ? (m === 'light' ? 'Tmavý' : 'Světlý') : (m === 'light' ? 'Dark' : 'Light');
+}
+document.getElementById('lang').onclick = () => { LANG = LANG === 'cs' ? 'en' : 'cs'; store.set('stefansite.lang', LANG); applyLang(); };
+document.getElementById('theme').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+applyTheme(store.get('stefansite.theme') || 'light');
+
+// hero: cross-fade through the in-game shots every 6 s; thumbnails jump to a shot; stops while the tab is hidden
+(() => {
+  const figs = [...document.querySelectorAll('#slides figure')], dots = document.getElementById('thumbs');
+  let cur = 0, timer = null;
+  figs.forEach((f, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(i + 1)); b.innerHTML = `<img src="${f.querySelector('img').getAttribute('src').replace('hero-', 'thumb-')}" alt="" width="320" height="180" loading="lazy">`; b.onclick = () => { show(i); start(); }; dots.appendChild(b); });
+  function show(i) {
+    if (i === cur) return;
+    const prev = figs[cur]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 1500);
+    cur = i; figs[cur].classList.remove('out'); figs[cur].classList.add('on');
+    [...dots.children].forEach((b, k) => b.classList.toggle('on', k === cur));
+  }
+  function start() { clearInterval(timer); timer = setInterval(() => show((cur + 1) % figs.length), 6000); const b = dots.children[cur]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); } // restart the progress bar
+  dots.children[0].classList.add('on');
+  document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+  start();
+})();
+
+// mission cards: all four step through sunrise, day, sunset and night together, 4 s each; stops while the tab is hidden
+(() => {
+  const boxes = [...document.querySelectorAll('.mis .tod')];
+  let k = 0, timer = null;
+  function step() {
+    k = (k + 1) % 4;
+    boxes.forEach((b) => { [...b.querySelectorAll('img')].forEach((im, i) => im.classList.toggle('on', i === k)); const c = b.querySelector('i'); c.dataset.t = 'tod' + k; c.textContent = t('tod' + k); });
+  }
+  const start = () => { clearInterval(timer); timer = setInterval(step, 4000); };
+  document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+  start();
+})();
+
+// Level 1 video: loaded once scrolled into view, shown only once the YouTube player reports ready; on error or after 10 s the image stays
+(() => {
+  const box = document.getElementById('heroMedia'), id = box.dataset.yt;
+  if (!/^[\w-]{11}$/.test(id)) return;
+  new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); load(); } }, { rootMargin: '200px' }).observe(box);
+  function load() {
+  const f = document.createElement('iframe'), origin = 'https://www.youtube-nocookie.com';
+  f.src = `${origin}/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&controls=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  f.title = t('brand') + ' – video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  const drop = () => { f.remove(); box.classList.remove('yt'); removeEventListener('message', onMsg); };
+  const timer = setTimeout(drop, 10000);
+  function onMsg(e) {
+    if (e.source !== f.contentWindow) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    if (d.event === 'onError') { clearTimeout(timer); drop(); }
+    else if (d.event === 'onReady' || d.event === 'initialDelivery' || d.event === 'infoDelivery') { clearTimeout(timer); box.classList.add('yt'); }
+  }
+  addEventListener('message', onMsg);
+  // own sound button, because the YouTube controls are hidden (controls=0)
+  const snd = document.createElement('button'); let muted = true;
+  const sndLabel = () => { snd.textContent = muted ? (LANG === 'en' ? '🔇 Sound on' : '🔇 Zapnout zvuk') : (LANG === 'en' ? '🔊 Mute' : '🔊 Ztlumit'); };
+  snd.className = 'snd'; snd.type = 'button'; sndLabel();
+  snd.onclick = () => { muted = !muted; f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] }), origin); sndLabel(); };
+  box.appendChild(snd);
+  f.onload = () => f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), origin);
+  box.appendChild(f);
+  }
+})();
+
+let BOARD = null;
+const esc3 = (x) => String(x).replace(/[^A-Z]/g, '').slice(0, 3);
+function renderBoard() {
+  const el = document.getElementById('board');
+  if (BOARD === null) return;
+  if (BOARD === false) { el.innerHTML = `<p class="empty">${t('offline')}</p>`; return; }
+  const f = (n) => n.toLocaleString(LANG === 'cs' ? 'cs-CZ' : 'en');
+  el.innerHTML = BOARD.top.length
+    ? `<ol>${BOARD.top.map((r, i) => `<li><span class="r">${i + 1}.</span><span class="n">${esc3(r.n)}</span><span class="st">${'★'.repeat(r.stars || 0)}</span><span class="s">${f(r.s)}</span></li>`).join('')}</ol><p class="tot">${f(BOARD.total)} ${t('total')}</p>`
+    : `<p class="empty">${t('empty')}</p>`;
+}
+// Top 10 per mission, tabs above the board
+const MISSIONS = [['ves1', 'Řepka a pšenice', 'Rapeseed and wheat'], ['chmel', 'Chmelnice', 'Hop gardens'], ['vinice', 'Vinice', 'Vineyards'], ['vysocina', 'Vysočina', 'Vysočina']];
+let MISSION = 'ves1';
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = MISSIONS.map(([k, cs, en], i) => `<button type="button" data-k="${k}" class="${k === MISSION ? 'on' : ''}">${i + 1}. ${LANG === 'en' ? en : cs}</button>`).join('');
+}
+function loadBoard() {
+  BOARD = null; document.getElementById('board').innerHTML = `<p class="empty">${t('loading')}</p>`;
+  const m = MISSION;
+  fetch(`https://stefangame.4xs.dev/api/scores?mission=${m}&limit=10`, { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (m === MISSION) { BOARD = j; renderBoard(); } }).catch(() => { BOARD = false; renderBoard(); });
+}
+document.getElementById('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.k !== MISSION) { MISSION = b.dataset.k; renderTabs(); loadBoard(); } };
+loadBoard();
+
+// anonymous visit count (random id in this browser, no IP stored)
+(() => {
+  let sid = store.get('stefansite.sid');
+  if (!/^[a-z0-9]{6,32}$/.test(sid || '')) { sid = (Math.random().toString(36).slice(2, 10) + Date.now().toString(36)).slice(0, 20); store.set('stefansite.sid', sid); }
+  const body = JSON.stringify({ type: 'site', sid });
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon('https://stefangame.4xs.dev/api/event', new Blob([body], { type: 'application/json' })))) fetch('https://stefangame.4xs.dev/api/event', { method: 'POST', body, keepalive: true }); } catch { /* best effort */ }
+})();
+applyLang();
+</script>
+</body>
+</html>
