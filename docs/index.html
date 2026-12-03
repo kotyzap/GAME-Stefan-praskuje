@@ -10,7 +10,7 @@
 <meta property="og:description" content="Leť nízko žlutým Čmelákem nad českou vesnicí a zapiš se do světového žebříčku. Zdarma v prohlížeči.">
 <meta property="og:image" content="https://stefangame.4xs.dev/img/og.jpg?v=3">
 <meta property="og:url" content="https://stefangame.4xs.dev/">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -443,7 +443,7 @@ function renderTabs() {
 function loadBoard() {
   BOARD = null; document.getElementById('board').innerHTML = `<p class="empty">${t('loading')}</p>`;
   const m = MISSION;
-  fetch(`https://stefangame.4xs.dev/api/scores?mission=${m}&limit=10`, { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (m === MISSION) { BOARD = j; renderBoard(); } }).catch(() => { BOARD = false; renderBoard(); });
+  fetch(`/api/scores?mission=${m}&limit=10`, { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (m === MISSION) { BOARD = j; renderBoard(); } }).catch(() => { BOARD = false; renderBoard(); });
 }
 document.getElementById('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.k !== MISSION) { MISSION = b.dataset.k; renderTabs(); loadBoard(); } };
 loadBoard();
@@ -453,7 +453,7 @@ loadBoard();
   let sid = store.get('stefansite.sid');
   if (!/^[a-z0-9]{6,32}$/.test(sid || '')) { sid = (Math.random().toString(36).slice(2, 10) + Date.now().toString(36)).slice(0, 20); store.set('stefansite.sid', sid); }
   const body = JSON.stringify({ type: 'site', sid });
-  try { if (!(navigator.sendBeacon && navigator.sendBeacon('https://stefangame.4xs.dev/api/event', new Blob([body], { type: 'application/json' })))) fetch('https://stefangame.4xs.dev/api/event', { method: 'POST', body, keepalive: true }); } catch { /* best effort */ }
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon('/api/event', new Blob([body], { type: 'application/json' })))) fetch('/api/event', { method: 'POST', body, keepalive: true }); } catch { /* best effort */ }
 })();
 applyLang();
 </script>
