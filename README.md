@@ -59,7 +59,7 @@ and the farm silos, land to refuel and refill the tank, and bring it home with t
 
 ## Dawn, day, sunset or night
 
-Pick the time of day in the menu, or choose **By the clock**: the game works out where the sun is right now for you.
+The menu has three steps: game type, time of day and map, then take-off. Pick the time of day there, or choose **By the clock**: the game works out where the sun is right now for you.
 Fly in the evening and you get dusk; fly at night and you get a landing light, lit windows and street lamps in the
 village, and runway lights to guide you home.
 
@@ -75,6 +75,22 @@ leaderboard. Everyone sprays their own fields, so nobody steals your work, but y
 
 <p align="center">
   <img src="docs/img/pilots-en.jpg" alt="Other pilots in the air" width="90%">
+</p>
+
+## Duel
+
+Two Čmeláks, the same fields. Every 4 × 4 m square belongs to whoever sprays it first: your trail is **white**,
+your rival's **orange**. Once the fields are at least 90 % done the tower sends you both home, and the first to land
+and stop takes a 300 Kčs bonus. Organic fields still cost points, and a duel lasts 10 minutes at most.
+Lose sight of your rival and an orange arrow on the edge of the screen points to them, with name and distance.
+
+- **Against the computer:** Fanda from the neighbouring co-op flies lane by lane to wherever the most is left. He never crashes.
+- **Against a friend:** *Invite a friend* gives you a four-letter code and a link. **Share** sends it straight to a message on a phone,
+  **Copy** puts it on the clipboard on a computer. Your friend clicks and joins you, even from another map.
+- **Random battle:** the crew room shows who wants to fly right now. Challenge a pilot, or pick *Random* and the tower draws your rival and the map.
+
+<p align="center">
+  <img src="docs/img/invite-en.jpg" alt="Duel invitation with room code and link" width="45%">
 </p>
 
 ## How to play
@@ -118,11 +134,10 @@ Land, sign with your call sign and see your place on the world leaderboard right
 ## Coming next
 
 - **Power lines and storks:** wires, nests and surprise obstacles
-- **Duel:** two pilots, the same fields, whoever sprays more wins. Invite by link.
 - **More radio:** Štefan, dispatch and the farm chairman have plenty more to say
 
 <p align="center">
-  <img src="docs/img/menu-en.jpg" alt="Game menu" width="45%">
+  <img src="docs/img/menu2-en.jpg" alt="Game menu in three steps: game type, time of day and map, take off" width="45%">
 </p>
 
 ## Under the hood
